@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Portfolio Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IM</div>
+        <div class="brand-copy">
+          <strong>Portfolio CMS</strong>
+          <span>Content manager</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Dashboard sections">
+        <button class="nav-link active" type="button" data-view="overview">Overview</button>
+        <button class="nav-link" type="button" data-view="profile">Profile</button>
+        <button class="nav-link" type="button" data-view="projects">Projects</button>
+        <button class="nav-link" type="button" data-view="experience">Experience</button>
+        <button class="nav-link" type="button" data-view="education">Education</button>
+        <button class="nav-link" type="button" data-view="volunteering">Volunteering</button>
+        <button class="nav-link" type="button" data-view="skills">Skills</button>
+        <button class="nav-link" type="button" data-view="certifications">Certifications</button>
+        <button class="nav-link" type="button" data-view="achievements">Achievements</button>
+        <button class="nav-link" type="button" data-view="socials">Social links</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="site-link" id="site-link" href="../" target="_blank" rel="noopener noreferrer">View live site ↗</a>
+        <p class="signed-in" id="signed-in">Checking session…</p>
+      </div>
+
+    </aside>
+
+    <div class="main">
+
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+
+        <div class="topbar-title">
+          <p class="eyebrow">Portfolio admin</p>
+          <h1 id="view-title">Overview</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="connection" id="connection-status">Connecting…</span>
+          <button class="btn btn-secondary" id="reload-btn" type="button">Reload data</button>
+          <button class="btn btn-secondary" id="logout-btn" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner" hidden></div>
+
+      <main id="app" class="content" aria-live="polite"></main>
+
+    </div>
+
+  </div>
+
+  <dialog id="editor-dialog" class="dialog">
+    <form id="editor-form" class="dialog-form" novalidate>
+      <header class="dialog-header">
+        <h2 id="editor-title">Edit</h2>
+        <button class="icon-btn" id="editor-close" type="button" aria-label="Close">×</button>
+      </header>
+
+      <div id="editor-body" class="dialog-body"></div>
+
+      <footer class="dialog-footer">
+        <button class="btn btn-ghost" id="editor-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="editor-save" type="submit">Save changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog dialog-small">
+    <form method="dialog" class="dialog-form">
+      <header class="dialog-header">
+        <h2>Please confirm</h2>
+      </header>
+
+      <div class="dialog-body">
+        <p id="confirm-message"></p>
+      </div>
+
+      <footer class="dialog-footer">
+        <button class="btn btn-ghost" type="submit" value="cancel">Cancel</button>
+        <button class="btn btn-danger" id="confirm-ok" type="submit" value="confirm">Delete</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>

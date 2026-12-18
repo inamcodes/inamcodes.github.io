@@ -1,0 +1,56 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "categories": [
+    {
+      "id": "java-projects",
+      "label": "Java Projects"
+    },
+    {
+      "id": "web-development",
+      "label": "Web development"
+    },
+    {
+      "id": "ai-ml",
+      "label": "AI/ML"
+    },
+    {
+      "id": "android-app",
+      "label": "Android App"
+    }
+  ],
+  "items": [
+    {
+      "id": "chessmate-java",
+      "title": "ChessMate - Java",
+      "description": "GUI based chess app",
+      "category": "java-projects",
+      "image": "assets/images/ChessMate.png",
+      "imageAlt": "chess app on java",
+      "technologies": [
+        "Java"
+      ],
+      "links": {
+        "live": "",
+        "github": "https://github.com/inamcodes/chess-mate"
+      },
+      "featured": false
+    },
+    {
+      "id": "kashmir-voyagers-java",
+      "title": "Kashmir Voyagers - Java",
+      "description": "Android Cash Book App",
+      "category": "android-app",
+      "image": "assets/images/KashmirVoyagers.png",
+      "imageAlt": "Kashmir Voyagers Cash Book App",
+      "technologies": [
+        "Java",
+        "Android"
+      ],
+      "links": {
+        "live": "",
+        "github": "https://github.com/inamcodes/KashmirVoyagers"
+      },
+      "featured": false
+    }
+  ]
+}

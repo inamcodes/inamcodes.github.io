@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "items": [
+    {
+      "id": "flyrank-ai-intern",
+      "title": "AI Intern",
+      "company": "FlyRank AI",
+      "period": "June 2026 - Current",
+      "description": "Currently interning at FlyRank AI as an AI intern, focusing on General AI Fluency.",
+      "logo": "assets/images/flyrank.png",
+      "logoAlt": "FlyRank AI",
+      "url": "https://flyrank.ai/",
+      "technologies": [
+        "AI"
+      ]
+    }
+  ]
+}

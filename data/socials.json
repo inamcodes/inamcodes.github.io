@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "items": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/inamcodes",
+      "icon": "github"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/inamullah-mahar",
+      "icon": "linkedin"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://instagram.com/inam.mhr/",
+      "icon": "instagram"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "url": "https://x.com/enam_exe/",
+      "icon": "x"
+    },
+    {
+      "id": "hugging-face",
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/inamx",
+      "icon": "huggingface"
+    },
+    {
+      "id": "chess-com",
+      "label": "Chess.com",
+      "url": "https://www.chess.com/member/inaming",
+      "icon": "chess"
+    }
+  ]
+}
