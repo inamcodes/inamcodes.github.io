@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars for local `wrangler dev` testing.
+# Never commit .dev.vars or real credentials.
+#
+# The non-secret values live in wrangler.toml. Override them here only if you
+# need different local values.
+GITHUB_TOKEN=your_github_token_here
+GITHUB_CLIENT_ID=Ov23liOsRjnPsCgsPraQ
+GITHUB_CLIENT_SECRET=your_github_client_secret_here
+SESSION_SECRET=your_session_secret_here
+OAUTH_CALLBACK_URL=http://localhost:8787/auth/github/callback
