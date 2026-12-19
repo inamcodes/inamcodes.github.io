@@ -31,7 +31,7 @@ const GITHUB_API = 'https://api.github.com';
 const CONTENT_ROUTE = '/api/content';
 const CONTENT_ROUTE_PREFIX = '/api/content/';
 const SESSION_ROUTE = '/api/session';
-const PROTECTED_BRANCHES = new Set(['main', 'master']);
+const PROTECTED_BRANCHES = new Set();
 
 class HttpError extends Error {
   constructor(status, code, message) {
