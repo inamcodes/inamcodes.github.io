@@ -88,55 +88,39 @@ const filterBtn = document.querySelectorAll("[data-filter-btn]");
 
 select.addEventListener("click", function () { elementToggleFunc(this); });
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
-  });
-}
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
+// filtering (delegated, so it also works for projects rendered from data/projects.json)
 const filterFunc = function (selectedValue) {
+  const items = document.querySelectorAll("[data-filter-item]");
 
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
+  for (let i = 0; i < items.length; i++) {
+    if (selectedValue === "all" || selectedValue === items[i].dataset.category) {
+      items[i].classList.add("active");
     } else {
-      filterItems[i].classList.remove("active");
+      items[i].classList.remove("active");
     }
+  }
+};
 
+document.addEventListener("click", function (event) {
+  const selectItem = event.target.closest("[data-select-item]");
+  if (selectItem) {
+    selectValue.textContent = selectItem.textContent;
+    elementToggleFunc(select);
+    filterFunc(selectItem.textContent.toLowerCase());
+    return;
   }
 
-}
+  const filterButton = event.target.closest("[data-filter-btn]");
+  if (filterButton) {
+    selectValue.textContent = filterButton.textContent;
+    filterFunc(filterButton.textContent.toLowerCase());
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
-  });
-
-}
+    document.querySelectorAll("[data-filter-btn]").forEach(function (button) {
+      button.classList.remove("active");
+    });
+    filterButton.classList.add("active");
+  }
+});
 
 
 
