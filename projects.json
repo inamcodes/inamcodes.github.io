@@ -5,6 +5,25 @@
       "label": "inamm-test"
     }
   ],
-  "items": [],
-  "updatedAt": "2026-12-19T09:05:09.490Z"
+  "items": [
+    {
+      "id": "test-project",
+      "title": "Test Project",
+      "description": "uuuueheheh",
+      "category": "inamm-test",
+      "image": "assets/images/ChessMate.png",
+      "imageAlt": "test image",
+      "technologies": [
+        "java",
+        "lava",
+        "luv"
+      ],
+      "links": {
+        "live": "",
+        "github": ""
+      },
+      "featured": true
+    }
+  ],
+  "updatedAt": "2026-12-19T09:07:34.124Z"
 }
