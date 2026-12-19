@@ -1,0 +1,301 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "categories": [
+    {
+      "id": "languages",
+      "title": "Languages",
+      "icon": {
+        "type": "ionicon",
+        "value": "code-slash-outline"
+      },
+      "items": [
+        {
+          "name": "Python",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-python"
+          }
+        },
+        {
+          "name": "JavaScript",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-javascript"
+          }
+        },
+        {
+          "name": "C",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-solid fa-copyright"
+          }
+        },
+        {
+          "name": "C++",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-solid fa-copyright"
+          }
+        },
+        {
+          "name": "Java",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-brands fa-java"
+          }
+        }
+      ]
+    },
+    {
+      "id": "web-development",
+      "title": "Web Development",
+      "icon": {
+        "type": "ionicon",
+        "value": "color-palette-outline"
+      },
+      "items": [
+        {
+          "name": "React",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-react"
+          }
+        },
+        {
+          "name": "Next.js",
+          "icon": {
+            "type": "ionicon",
+            "value": "flash"
+          }
+        },
+        {
+          "name": "HTML",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-html5"
+          }
+        },
+        {
+          "name": "CSS",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-css3"
+          }
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-brands fa-tailwind-css"
+          }
+        },
+        {
+          "name": "Node.js",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-nodejs"
+          }
+        },
+        {
+          "name": "FastAPI",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-python"
+          }
+        },
+        {
+          "name": "REST API",
+          "icon": {
+            "type": "ionicon",
+            "value": "swap-horizontal-outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "icon": {
+        "type": "ionicon",
+        "value": "cube-outline"
+      },
+      "items": [
+        {
+          "name": "PostgreSQL",
+          "icon": {
+            "type": "ionicon",
+            "value": "server-outline"
+          }
+        },
+        {
+          "name": "Firebase",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-firebase"
+          }
+        },
+        {
+          "name": "MySQL",
+          "icon": {
+            "type": "ionicon",
+            "value": "server-outline"
+          }
+        },
+        {
+          "name": "MongoDB",
+          "icon": {
+            "type": "ionicon",
+            "value": "leaf-outline"
+          }
+        },
+        {
+          "name": "SQLite",
+          "icon": {
+            "type": "ionicon",
+            "value": "disc-outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "title": "AI / ML",
+      "icon": {
+        "type": "ionicon",
+        "value": "hardware-chip-outline"
+      },
+      "items": [
+        {
+          "name": "Prompt Engineering",
+          "icon": {
+            "type": "ionicon",
+            "value": "chatbox-ellipses-outline"
+          }
+        },
+        {
+          "name": "Hugging Face",
+          "icon": {
+            "type": "ionicon",
+            "value": "cloud-outline"
+          }
+        },
+        {
+          "name": "Ollama",
+          "icon": {
+            "type": "ionicon",
+            "value": "terminal-outline"
+          }
+        },
+        {
+          "name": "Kaggle",
+          "icon": {
+            "type": "ionicon",
+            "value": "bar-chart-outline"
+          }
+        },
+        {
+          "name": "LangChain",
+          "icon": {
+            "type": "ionicon",
+            "value": "link-outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools-devops",
+      "title": "Tools & DevOps",
+      "icon": {
+        "type": "ionicon",
+        "value": "hardware-chip-outline"
+      },
+      "items": [
+        {
+          "name": "Git",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-brands fa-git-alt"
+          }
+        },
+        {
+          "name": "GitHub",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-brands fa-github"
+          }
+        },
+        {
+          "name": "Linux",
+          "icon": {
+            "type": "fontawesome",
+            "value": "fa-brands fa-linux"
+          }
+        },
+        {
+          "name": "VS Code",
+          "icon": {
+            "type": "ionicon",
+            "value": "code-slash-outline"
+          }
+        },
+        {
+          "name": "npm",
+          "icon": {
+            "type": "ionicon",
+            "value": "package-outline"
+          }
+        },
+        {
+          "name": "pip",
+          "icon": {
+            "type": "ionicon",
+            "value": "terminal-outline"
+          }
+        },
+        {
+          "name": "Docker",
+          "icon": {
+            "type": "ionicon",
+            "value": "cube-outline"
+          }
+        },
+        {
+          "name": "Vercel",
+          "icon": {
+            "type": "ionicon",
+            "value": "logo-vercel"
+          }
+        },
+        {
+          "name": "Competitive Programming",
+          "icon": {
+            "type": "ionicon",
+            "value": "medal-outline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spoken-languages",
+      "title": "Spoken Languages",
+      "icon": {
+        "type": "ionicon",
+        "value": "earth-outline"
+      },
+      "items": [
+        {
+          "name": "Sindhi",
+          "icon": null
+        },
+        {
+          "name": "English",
+          "icon": null
+        },
+        {
+          "name": "Urdu",
+          "icon": null
+        }
+      ]
+    }
+  ]
+}

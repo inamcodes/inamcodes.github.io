@@ -1,0 +1,66 @@
+# Cloudflare Worker configuration for the portfolio CMS.
+#
+# Deploy from this directory:
+#   cd worker
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+#   npx wrangler secret put SESSION_SECRET
+#   npx wrangler deploy
+#
+# The Worker serves the dashboard from ../admin at /admin/, exposes the
+# content API at /api/content and handles GitHub OAuth at /auth/github/*.
+# The public portfolio stays on GitHub Pages.
+
+name = "inamcodes-portfolio-cms"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[assets]
+directory = "../admin"
+binding = "ASSETS"
+run_worker_first = true
+# IMPORTANT: serve files exactly as requested. The default ("auto-trailing-slash")
+# makes the assets layer redirect /index.html -> /, and the Worker redirects
+# / -> /admin/, which creates an infinite redirect loop (ERR_TOO_MANY_REDIRECTS).
+html_handling = "none"
+not_found_handling = "none"
+
+[observability]
+enabled = true
+
+[vars]
+GITHUB_OWNER = "inamcodes"
+GITHUB_REPO = "inamcodes.github.io"
+
+# The CMS only ever writes to this branch. main/master are rejected in code.
+GITHUB_BRANCH = "cms-migration"
+
+# GitHub OAuth App client ID (not a secret). Replace the placeholder with the
+# Client ID shown in GitHub -> Settings -> Developer settings -> OAuth Apps.
+# The matching Client Secret is a Worker secret named GITHUB_CLIENT_SECRET.
+GITHUB_CLIENT_ID = "Ov23liOsRjnPsCgsPraQ"
+
+# Only this GitHub account may complete sign-in. The numeric ID is authoritative;
+# the login is checked as an extra guard. Both are verified server-side.
+GITHUB_ALLOWED_USER_ID = "157798866"
+GITHUB_ALLOWED_LOGIN = "inamcodes"
+
+# Exact callback URL registered in the GitHub OAuth App.
+OAUTH_CALLBACK_URL = "https://inamcodes-portfolio-cms.inamcodes.workers.dev/auth/github/callback"
+
+# Session cookie lifetime in seconds (default 43200 = 12 hours).
+SESSION_TTL_SECONDS = "43200"
+
+# Comma-separated list of files the API may read and write. Paths are always
+# resolved as data/<file> in the repository.
+ALLOWED_FILES = "profile.json,socials.json,projects.json,education.json,experience.json,volunteering.json,skills.json,certifications.json,achievements.json"
+
+# Extra browser origins allowed to call the API. The Worker's own origin is
+# always allowed. Add your GitHub Pages origin if you host admin/ there.
+ALLOWED_ORIGIN = "https://inamcodes.github.io"
+
+# Required Worker secrets (set with `npx wrangler secret put <NAME>`, never here):
+#   GITHUB_TOKEN         - fine-grained PAT with Contents: Read and write
+#   GITHUB_CLIENT_SECRET - GitHub OAuth App Client Secret
+#   SESSION_SECRET       - random value of at least 32 characters used to sign cookies

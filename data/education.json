@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "items": [
+    {
+      "id": "bscs-sukkur-iba",
+      "degree": "Bachalor of Computer Science (BSCS)",
+      "institution": "Sukkur IBA University, Pakistan",
+      "period": "Aug 2023 — Current",
+      "logo": "assets/images/siba-round.png",
+      "logoAlt": "SIBA",
+      "url": "https://iba-suk.edu.pk"
+    },
+    {
+      "id": "hsc-govt-degree-college",
+      "degree": "Higher Secondary Certificate (HSC)",
+      "institution": "Govt. Degree College, Sukkur, Pakistan | Pre Engineering | Grade A",
+      "period": "2020 — 2022",
+      "logo": "assets/images/bise-suk.svg",
+      "logoAlt": "BISE Sukkur",
+      "url": ""
+    },
+    {
+      "id": "ssc-comprehensive",
+      "degree": "Secondary School Certificate (SSC)",
+      "institution": "Govt. Comprehensive Higher Secondary School, Sukkur, Pakistan | Science | Grade A",
+      "period": "2018 — 2020",
+      "logo": "assets/images/school.webp",
+      "logoAlt": "Comprehensive",
+      "url": ""
+    }
+  ]
+}

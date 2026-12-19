@@ -1,0 +1,36 @@
+diff --git a/worker/src/index.js b/worker/src/index.js
+index 0604bf9..eafc5cd 100644
+--- a/worker/src/index.js
++++ b/worker/src/index.js
+@@ -802,6 +802,15 @@ async function serveAdmin(request, env, url) {
+     });
+   }
+ 
++  // Never forward redirects from the assets layer to the browser: they point
++  // outside /admin/ and can create redirect loops with the routes above.
++  if (response.status >= 300 && response.status < 400) {
++    return new Response('Admin asset could not be served (unexpected redirect).', {
++      status: 502,
++      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
++    });
++  }
++
+   const headers = new Headers(response.headers);
+   headers.set('X-Content-Type-Options', 'nosniff');
+   headers.set('X-Frame-Options', 'DENY');
+diff --git a/worker/wrangler.toml b/worker/wrangler.toml
+index f1c3d4a..8045ef7 100644
+--- a/worker/wrangler.toml
++++ b/worker/wrangler.toml
+@@ -20,6 +20,11 @@ workers_dev = true
+ directory = "../admin"
+ binding = "ASSETS"
+ run_worker_first = true
++# IMPORTANT: serve files exactly as requested. The default ("auto-trailing-slash")
++# makes the assets layer redirect /index.html -> /, and the Worker redirects
++# / -> /admin/, which creates an infinite redirect loop (ERR_TOO_MANY_REDIRECTS).
++html_handling = "none"
++not_found_handling = "none"
+ 
+ [observability]
+ enabled = true

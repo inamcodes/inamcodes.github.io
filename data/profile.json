@@ -1,0 +1,143 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "name": "INAMULLAH M.",
+  "shortName": "Inamullah Mahar",
+  "headline": "Student | STHP Scholar | Programmer",
+  "avatar": "assets/images/inami_pfp.png",
+  "avatarAlt": "INAMULLAH M.",
+  "cvUrl": "https://raw.githubusercontent.com/inamcodes/DOCS/main/cv-main.pdf",
+  "contact": {
+    "email": "inam.exe@gmail.com",
+    "phone": "+92 317 3542787",
+    "phoneHref": "+923173542787",
+    "linkedin": "https://linkedin.com/in/inamullah-mahar",
+    "linkedinLabel": "linkedin.com/in/inamullah-mahar",
+    "location": "Sukkur, Sindh, Pakistan"
+  },
+  "about": {
+    "title": "About me",
+    "paragraphs": [
+      "Hey, I'm Inamullah, a CS student at **Sukkur IBA University**, here on a scholarship (STHP - Sindh Talent Hunt Program) and a genuine love for building things.",
+      "I'm someone who learns by doing, gets excited by hard problems, and almost always has a side project running in the background. I lean into challenges, lead when the moment calls for it, and I'm deeply curious about where tech - especially AI - is headed.",
+      "When I'm not coding, I'm probably playing chess. And when I'm playing chess, I'm probably thinking about code.",
+      "Still early in the journey, but I'm showing up every day."
+    ]
+  },
+  "services": [
+    {
+      "id": "ai-whats-next",
+      "title": "AI & What's Next",
+      "icon": "assets/images/icon-design.svg",
+      "iconAlt": "design icon",
+      "description": "Exploring AI concepts, experimenting with models, and getting hands-on with real tools. Still early but genuinely hooked.",
+      "note": "Check out my profiles below",
+      "items": [
+        {
+          "id": "hugging-face",
+          "label": "Hugging Face",
+          "icon": "assets/images/huggingface-icon.svg",
+          "url": "https://huggingface.co/inamx"
+        },
+        {
+          "id": "ollama",
+          "label": "Ollama",
+          "icon": "assets/images/ollama.svg",
+          "url": "https://ollama.com/inamx",
+          "lightBackground": true
+        },
+        {
+          "id": "kaggle",
+          "label": "Kaggle",
+          "icon": "assets/images/Kaggle.svg",
+          "url": "https://kaggle.com/inaaam"
+        }
+      ]
+    },
+    {
+      "id": "programming-languages",
+      "title": "Programming Languages",
+      "icon": "assets/images/icon-dev.svg",
+      "iconAlt": "Web development icon",
+      "description": "Currently exploring new programming languages like **Python, JavaScript, Java, C** and **C++** while keeping a curious eye on emerging technologies.",
+      "note": "",
+      "items": [
+        {
+          "id": "python",
+          "label": "Python",
+          "icon": "assets/images/skill-python.png",
+          "url": ""
+        },
+        {
+          "id": "javascript",
+          "label": "JavaScript",
+          "icon": "assets/images/skill-js.svg",
+          "url": ""
+        },
+        {
+          "id": "java",
+          "label": "Java",
+          "icon": "assets/images/skill-java.svg",
+          "url": ""
+        },
+        {
+          "id": "cpp",
+          "label": "C++",
+          "icon": "assets/images/skill-cpp.png",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "competitive-programming",
+      "title": "Competitive Programming",
+      "icon": "assets/images/icon-coding.svg",
+      "iconAlt": "mobile app icon",
+      "description": "Sharpening problem-solving and logical thinking by tackling algorithmic challenges. Consistency over perfection, one problem at a time.",
+      "note": "Check out my profiles below",
+      "items": [
+        {
+          "id": "hackerrank",
+          "label": "HackerRank",
+          "icon": "assets/images/hr.png",
+          "url": "https://www.hackerrank.com/inam_dev"
+        },
+        {
+          "id": "leetcode",
+          "label": "LeetCode",
+          "icon": "assets/images/lc.svg",
+          "url": "https://leetcode.com/u/inam-dev/"
+        }
+      ]
+    },
+    {
+      "id": "creative-toolkit",
+      "title": "Creative Toolkit",
+      "icon": "assets/images/icon-tech.svg",
+      "iconAlt": "camera icon",
+      "description": "The essentials that keep my workflow smooth, from writing and versioning code to navigating the terminal like it's home.",
+      "note": "",
+      "items": [
+        {
+          "id": "linux",
+          "label": "Linux",
+          "icon": "assets/images/linux.png",
+          "url": ""
+        },
+        {
+          "id": "github",
+          "label": "GitHub",
+          "icon": "assets/images/github.png",
+          "url": "https://github.com/inamcodes"
+        },
+        {
+          "id": "vscode",
+          "label": "VS Code",
+          "icon": "assets/images/vscode.png",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56511.832009074824!2d68.833654!3d27.71761045!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3935d4e60abe0af7%3A0xcd579d655a1c3ad4!2sSukkur%2C%20Pakistan!5e0!3m2!1sen!2s!4v1781301116321!5m2!1sen!2s",
+  "contactFormEndpoint": "https://formspree.io/f/mvzndqko"
+}

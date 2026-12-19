@@ -1,0 +1,105 @@
+{
+  "updatedAt": "2026-12-18T21:48:51.000Z",
+  "items": [
+    {
+      "id": "cs-society-siba",
+      "organization": "Computer Science Society Sukkur IBA University",
+      "logo": "assets/images/cs-society-logo.jpg",
+      "logoAlt": "CS Society SIBA",
+      "timeline": "2014 - Current",
+      "location": "Sukkur IBA University, Pakistan",
+      "positions": [
+        {
+          "id": "executive-member",
+          "title": "Executive Member",
+          "period": "Nov 2024 - Current",
+          "description": "Assisting in organizing technical workshops and managing club activities to foster a collaborative learning environment."
+        },
+        {
+          "id": "graphic-designer",
+          "title": "Graphic Designer",
+          "period": "Jan 2024 - Nov 2024",
+          "description": "Designed posters, flyers, and banners for events while creating engaging social media content and handling branding material for the society."
+        }
+      ],
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/company/computer-science-society-sibau/",
+          "icon": "linkedin"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/cs_society_sibau/",
+          "icon": "instagram"
+        }
+      ]
+    },
+    {
+      "id": "alkhidmat-foundation",
+      "organization": "Alkhidmat Foundation Pakistan - NGO",
+      "logo": "assets/images/alkhidmat.jpeg",
+      "logoAlt": "Alkhidmat Foundation",
+      "timeline": "1990 - Current",
+      "location": "Sukkur, Sindh, Pakistan",
+      "positions": [
+        {
+          "id": "volunteer",
+          "title": "Volunteer",
+          "period": "Jan 2024 - Current",
+          "description": "Contributing time and effort toward community service initiatives, supporting the foundation's mission of helping those in need."
+        }
+      ],
+      "links": [
+        {
+          "label": "Alkhidmat Foundation",
+          "url": "https://alkhidmat.org/",
+          "icon": ""
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/company/alkhidmat-foundation-pakistan/",
+          "icon": "linkedin"
+        },
+        {
+          "label": "Facebook Page",
+          "url": "https://www.facebook.com/alkhidmat.org/",
+          "icon": "facebook"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/alkhidmatpakistan/",
+          "icon": "instagram"
+        }
+      ]
+    },
+    {
+      "id": "cs-department-siba",
+      "organization": "Computer Science Department Sukkur IBA University",
+      "logo": "assets/images/cs-logo.jpeg",
+      "logoAlt": "Computer Science Department",
+      "timeline": "2001 - Current",
+      "location": "Sukkur IBA University, Pakistan",
+      "positions": [
+        {
+          "id": "team-lead",
+          "title": "Team Lead",
+          "period": "Dec 2023 - May 2024",
+          "description": "Led a group of students through Object-Oriented Programming concepts, coordinating tasks and keeping the team on track. Earned a certificate for the role."
+        }
+      ],
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/company/cs-sibau/",
+          "icon": "linkedin"
+        },
+        {
+          "label": "Facebook Page",
+          "url": "https://www.facebook.com/ComputerScienceSIBAU/",
+          "icon": "facebook"
+        }
+      ]
+    }
+  ]
+}
