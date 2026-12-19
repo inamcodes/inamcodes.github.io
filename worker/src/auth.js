@@ -23,6 +23,7 @@ const GITHUB_USER_URL = 'https://api.github.com/user';
 
 export const SESSION_COOKIE = '__Host-cms_session';
 export const STATE_COOKIE = '__Host-cms_oauth_state';
+export const RETURN_COOKIE = '__Host-cms_oauth_return';
 
 const DEFAULT_SESSION_TTL_SECONDS = 12 * 60 * 60;
 const OAUTH_STATE_TTL_SECONDS = 10 * 60;
@@ -204,6 +205,14 @@ export function stateCookie(state) {
 
 export function clearStateCookie() {
   return clearCookie(STATE_COOKIE);
+}
+
+export function returnCookie(url) {
+  return serializeCookie(RETURN_COOKIE, url, OAUTH_STATE_TTL_SECONDS);
+}
+
+export function clearReturnCookie() {
+  return clearCookie(RETURN_COOKIE);
 }
 
 export function clearSessionCookie() {
@@ -445,6 +454,10 @@ export async function verifySessionToken(token, env, options = {}) {
 }
 
 export function getSessionToken(request) {
+  const authorization = String(request.headers.get('Authorization') || '');
+  const bearer = /^Bearer\s+([A-Za-z0-9._-]+)$/.exec(authorization);
+  if (bearer) return bearer[1];
+
   const cookies = parseCookies(request.headers.get('Cookie'));
   return cookies[SESSION_COOKIE] || '';
 }

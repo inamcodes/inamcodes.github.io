@@ -3,6 +3,7 @@
 import {
   AuthError,
   buildAuthorizeUrl,
+  clearReturnCookie,
   clearSessionCookie,
   clearStateCookie,
   createOAuthState,
@@ -15,8 +16,10 @@ import {
   readSession,
   requireSession,
   resolveCallbackUrl,
+  returnCookie,
   stateCookie,
   timingSafeEqual,
+  RETURN_COOKIE,
   STATE_COOKIE
 } from './auth.js';
 import {
@@ -126,10 +129,27 @@ function corsHeaders(request, env) {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods': 'GET, PUT, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Accept, Content-Type',
+    'Access-Control-Allow-Headers': 'Accept, Authorization, Content-Type',
     'Access-Control-Max-Age': '600',
     Vary: 'Origin'
   };
+}
+
+function resolveReturnUrl(value, request, env) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  let target;
+  try {
+    target = new URL(raw);
+  } catch (_) {
+    return '';
+  }
+  const requestOrigin = new URL(request.url).origin;
+  const allowedOrigins = [requestOrigin, ...configuredOrigins(env)];
+  if (target.protocol !== 'https:' && target.origin !== requestOrigin) return '';
+  if (!allowedOrigins.includes(target.origin)) return '';
+  if (target.pathname !== '/admin/') return '';
+  return `${target.origin}/admin/`;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -630,8 +650,11 @@ async function handleOAuthCallback(request, env, url) {
       message
     });
     response.headers.append('Set-Cookie', clearStateCookie());
+    response.headers.append('Set-Cookie', clearReturnCookie());
     return response;
   };
+
+  const returnUrl = resolveReturnUrl(cookies[RETURN_COOKIE], request, env);
 
   if (oauthError) {
     return finishError(
@@ -672,6 +695,19 @@ async function handleOAuthCallback(request, env, url) {
     }
 
     const session = await createSessionCookie(githubUser, env);
+
+    if (returnUrl) {
+      const redirectHeaders = new Headers({
+        Location: `${returnUrl}#cms_token=${encodeURIComponent(session.token)}`,
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'no-referrer'
+      });
+      redirectHeaders.append('Set-Cookie', clearStateCookie());
+      redirectHeaders.append('Set-Cookie', clearReturnCookie());
+      return new Response(null, { status: 302, headers: redirectHeaders });
+    }
+
     const headers = new Headers({
       Location: new URL('/admin/', request.url).toString(),
       'Cache-Control': 'no-store',
@@ -711,7 +747,14 @@ async function handleAuth(request, env, url) {
 
     try {
       const config = oauthConfig(env);
-      const existing = await readSession(request, env);
+      const requestedReturn = url.searchParams.get('return') || '';
+      const returnUrl = resolveReturnUrl(requestedReturn, request, env);
+
+      if (requestedReturn && !returnUrl) {
+        return authErrorResponse(new AuthError('That return address is not allowed.', 'invalid_return', 400));
+      }
+
+      const existing = returnUrl ? null : await readSession(request, env);
       if (existing) {
         return new Response(null, {
           status: 302,
@@ -725,6 +768,13 @@ async function handleAuth(request, env, url) {
         callbackUrl: resolveCallbackUrl(request, env),
         state
       });
+
+      if (returnUrl) {
+        const startHeaders = new Headers({ Location: authorizeUrl, 'Cache-Control': 'no-store' });
+        startHeaders.append('Set-Cookie', stateCookie(state));
+        startHeaders.append('Set-Cookie', returnCookie(returnUrl));
+        return new Response(null, { status: 302, headers: startHeaders });
+      }
 
       return new Response(null, {
         status: 302,

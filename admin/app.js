@@ -8,6 +8,45 @@ const CONFIG = window.PORTFOLIO_ADMIN_CONFIG || {};
 const API_BASE = String(CONFIG.apiBase || '').replace(/\/+$/, '');
 const PUBLIC_SITE_URL = String(CONFIG.publicSiteUrl || 'https://inamcodes.github.io/');
 
+const TOKEN_KEY = 'portfolio-cms-token';
+const SAME_ORIGIN_API = !API_BASE || API_BASE === window.location.origin;
+
+function readStoredToken() {
+  try {
+    return window.sessionStorage.getItem(TOKEN_KEY) || '';
+  } catch (_) {
+    return '';
+  }
+}
+
+function storeToken(token) {
+  try {
+    if (token) window.sessionStorage.setItem(TOKEN_KEY, token);
+    else window.sessionStorage.removeItem(TOKEN_KEY);
+  } catch (_) {
+    /* storage unavailable */
+  }
+}
+
+function captureTokenFromUrl() {
+  const match = /(?:^#|&)cms_token=([^&]+)/.exec(window.location.hash || '');
+  if (!match) return;
+  try {
+    storeToken(decodeURIComponent(match[1]));
+  } catch (_) {
+    /* ignore malformed token */
+  }
+  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
+captureTokenFromUrl();
+
+function loginUrl() {
+  const base = `${API_BASE}/auth/github/start`;
+  if (SAME_ORIGIN_API && !API_BASE) return base;
+  return `${base}?return=${encodeURIComponent(`${window.location.origin}/admin/`)}`;
+}
+
 const FILES = {
   profile: 'profile.json',
   socials: 'socials.json',
@@ -340,10 +379,13 @@ async function apiRequest(path, options = {}) {
   const headers = { Accept: 'application/json', ...(options.headers || {}) };
   if (options.body) headers['Content-Type'] = 'application/json';
 
+  const token = readStoredToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   let response;
   try {
     response = await fetch(url, {
-      credentials: 'include',
+      credentials: SAME_ORIGIN_API ? 'include' : 'omit',
       ...options,
       headers
     });
@@ -360,6 +402,8 @@ async function apiRequest(path, options = {}) {
       payload = null;
     }
   }
+
+  if (response.status === 401 || response.status === 403) storeToken('');
 
   if (!response.ok) {
     const message = payload && payload.error && payload.error.message
@@ -534,9 +578,8 @@ function setBanner(message, type = '', action = null) {
 
 function showAuthBanner(message) {
   setConnection('Not authorized', 'error');
-  const loginUrl = `${API_BASE}/auth/github/start`;
   const link = el('a', {
-    href: loginUrl,
+    href: loginUrl(),
     text: 'Sign in with GitHub'
   });
   setBanner(message || 'Your session is not authorized.', 'error', link);
@@ -560,6 +603,7 @@ async function logout() {
 
   try {
     await apiRequest('/auth/logout', { method: 'POST' });
+    storeToken('');
     state.user = null;
     state.data = {};
     state.saved = {};
@@ -860,7 +904,7 @@ function signInState() {
       { class: 'form-actions' },
       el('a', {
         class: 'btn btn-primary',
-        href: `${API_BASE}/auth/github/start`
+        href: loginUrl()
       }, 'Sign in with GitHub')
     )
   );
@@ -873,7 +917,7 @@ function errorState(error) {
   if (error && (error.status === 401 || error.status === 403)) {
     actions.unshift(el('a', {
       class: 'btn btn-secondary',
-      href: `${API_BASE}/auth/github/start`
+      href: loginUrl()
     }, 'Sign in with GitHub'));
   }
 

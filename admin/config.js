@@ -8,6 +8,6 @@
  * for example: "https://admin.example.com". Never put secrets in this file.
  */
 window.PORTFOLIO_ADMIN_CONFIG = {
-  apiBase: "",
+  apiBase: "https://inamcodes-portfolio-cms.inamcodes.workers.dev",
   publicSiteUrl: "https://inamcodes.github.io/"
 };
