@@ -20,6 +20,11 @@ workers_dev = true
 directory = "../admin"
 binding = "ASSETS"
 run_worker_first = true
+# IMPORTANT: serve files exactly as requested. The default ("auto-trailing-slash")
+# makes the assets layer redirect /index.html -> /, and the Worker redirects
+# / -> /admin/, which creates an infinite redirect loop (ERR_TOO_MANY_REDIRECTS).
+html_handling = "none"
+not_found_handling = "none"
 
 [observability]
 enabled = true

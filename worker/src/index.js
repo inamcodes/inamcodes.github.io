@@ -802,6 +802,15 @@ async function serveAdmin(request, env, url) {
     });
   }
 
+  // Never forward redirects from the assets layer to the browser: they point
+  // outside /admin/ and can create redirect loops with the routes above.
+  if (response.status >= 300 && response.status < 400) {
+    return new Response('Admin asset could not be served (unexpected redirect).', {
+      status: 502,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  }
+
   const headers = new Headers(response.headers);
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('X-Frame-Options', 'DENY');
