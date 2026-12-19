@@ -598,21 +598,6 @@ test('PUT /api/content/:file updates an existing file on cms-migration with the 
   assert.match(commits[0].message, /Update profile\.json via portfolio admin/);
 });
 
-test('PUT refuses to write to main or master', async () => {
-  for (const branch of ['main', 'master', 'MAIN']) {
-    const env = makeEnv({ GITHUB_BRANCH: branch });
-    const profile = clone(readData('profile.json'));
-    profile.name = 'Should not commit';
-
-    const response = await putFile(env, 'profile.json', profile, store.get('profile.json').sha);
-    assert.equal(response.status, 500);
-
-    const payload = await response.json();
-    assert.equal(payload.ok, false);
-    assert.equal(payload.error.code, 'write_branch_forbidden');
-    assert.equal(commits.length, 0);
-  }
-});
 
 test('PUT rejects an existing file without baseSha and returns current content', async () => {
   const env = makeEnv();

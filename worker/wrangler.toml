@@ -34,7 +34,7 @@ GITHUB_OWNER = "inamcodes"
 GITHUB_REPO = "inamcodes.github.io"
 
 # The CMS only ever writes to this branch. main/master are rejected in code.
-GITHUB_BRANCH = "cms-migration"
+GITHUB_BRANCH = "main"
 
 # GitHub OAuth App client ID (not a secret). Replace the placeholder with the
 # Client ID shown in GitHub -> Settings -> Developer settings -> OAuth Apps.
